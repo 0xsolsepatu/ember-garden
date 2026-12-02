@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ember Garden — a gardening game</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/garden.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div id="title-block">
+      <h1>🌻 Ember Garden</h1>
+      <div id="goal"><span id="goal-text">Goal 0/300 coins by end of Autumn</span>
+        <div id="goal-bar"><div id="goal-fill"></div></div>
+      </div>
+    </div>
+    <div id="calendar" title="The season's calendar">
+      <div id="calendar-season">Spring · Day 1 of 8</div>
+      <div id="calendar-day">Year day 1 / 32</div>
+      <div id="calendar-weather">☀ Sunny today</div>
+      <div id="calendar-forecast">Tomorrow: ☁ Cloudy</div>
+    </div>
+    <div id="wallet">
+      <div id="coins">🪙 40</div>
+      <div id="can-level">🚿 Can 10/10</div>
+      <div id="can-bar"><div id="can-fill"></div></div>
+    </div>
+    <div id="top-actions">
+      <button id="btn-end-day" title="End the day (N)">🌙 End Day (N)</button>
+      <button id="btn-sound" title="Mute (M)">🔊 Sound on</button>
+    </div>
+  </header>
+
+  <main id="middle">
+    <aside id="seeds-panel" class="panel">
+      <h2>🌱 Seed Inventory</h2>
+      <p class="panel-note">Click a seed, then a tilled plot. Q cycles seeds.</p>
+      <div id="seed-list"></div>
+      <div id="seed-shop-note">+1 buys a seed.</div>
+    </aside>
+
+    <section id="garden-wrap">
+      <canvas id="garden" width="960" height="480"></canvas>
+      <div id="log" aria-live="polite"></div>
+    </section>
+
+    <aside id="harvest-panel" class="panel">
+      <h2>🧺 Harvest Inventory</h2>
+      <div id="harvest-list"></div>
+      <div id="harvest-value">Value: 0🪙</div>
+      <button id="btn-sell">💰 Sell All</button>
+      <p class="panel-note">In-season +25%. Gold = ripe (tool 4).</p>
+    </aside>
+  </main>
+
+  <footer id="bottombar">
+    <div id="toolbar" role="toolbar" aria-label="Tools"></div>
+    <div id="tool-hint">⛏ Hoe — Till soil</div>
+  </footer>
+</div>
+
+<div id="toast" role="status"></div>
+
+<div id="overlay">
+  <div id="overlay-card">
+    <h1 id="overlay-title">🌻 Ember Garden</h1>
+    <p id="overlay-body">A year in the garden, in 32 days. Till the beds, plant what the season loves, keep the soil wet, and sell the harvest before winter closes the beds. Earn 300 coins by the end of Autumn to make your year.</p>
+    <p id="final-rank"></p>
+    <p id="final-stats"></p>
+    <button id="btn-start">Start gardening</button>
+    <p class="overlay-keys">Mouse to play · 1–6 tools · Q cycle seed · N end day · M mute</p>
+  </div>
+</div>
+
+<script type="module" src="js/crops.js"></script>
+<script type="module" src="js/seasons.js"></script>
+<script type="module" src="js/garden-state.js"></script>
+<script type="module" src="js/garden-render.js"></script>
+<script type="module" src="js/garden-audio.js"></script>
+<script type="module" src="js/garden-input.js"></script>
+<script type="module" src="js/garden-main.js"></script>
+</body>
+</html>
